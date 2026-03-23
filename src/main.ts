@@ -124,7 +124,7 @@ function renderSettingsUI() {
       </div>
       
       <footer class="footer">
-        <p>Made with ❤️ by <a href="https://github.com/Gamerou/unduck" target="_blank">Gamerou</a></p>
+        <p>Made with ❤️ by <a href="https://github.com/rouvenschandl/unduck" target="_blank">rouvenschandl</a></p>
         <p>forked from <a href="https://x.com/theo" target="_blank">theo</a> / <a href="https://github.com/t3dotgg/unduck" target="_blank">t3dotgg</a></p>
       </footer>
     </div>
