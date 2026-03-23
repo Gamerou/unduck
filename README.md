@@ -6,6 +6,19 @@ DuckDuckGo's bang redirects are too slow. Add the following URL as a custom sear
 https://unduck.link?q=%s
 ```
 
+## Development
+
+```bash
+bun install
+bun run dev
+```
+
+Build for production:
+
+```bash
+bun run build
+```
+
 ## How is it that much faster?
 
 DuckDuckGo does their redirects server side. Their DNS is...not always great. Result is that it often takes ages.
