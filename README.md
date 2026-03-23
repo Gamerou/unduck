@@ -3,7 +3,13 @@
 DuckDuckGo's bang redirects are too slow. Add the following URL as a custom search engine to your browser. Enables all of DuckDuckGo's bangs to work, but much faster.
 
 ```
-https://unduck.link?q=%s
+https://unduck.schandlserver.de?q=%s
+```
+
+Hosted at:
+
+```
+https://unduck.schandlserver.de/
 ```
 
 ## Development
@@ -19,8 +25,15 @@ Build for production:
 bun run build
 ```
 
+## Changes from the Original
+
+- Added support for custom bangs (by `dev-bhaskar8`) and removed tracking.
+- Refactored styles for improved layout and mobile responsiveness.
+- Merged updates from `T3-Content/main` into `main`.
+- Added custom hosting at `https://unduck.schandlserver.de/` with search URL `https://unduck.schandlserver.de?q=%s`.
+
 ## How is it that much faster?
 
 DuckDuckGo does their redirects server side. Their DNS is...not always great. Result is that it often takes ages.
 
-I solved this by doing all of the work client side. Once you've went to https://unduck.link once, the JS is all cache'd and will never need to be downloaded again. Your device does the redirects, not me.
+I solved this by doing all of the work client side. Once you've visited https://unduck.schandlserver.de/ once, the JS is cached and will never need to be downloaded again. Your device does the redirects, not me.
