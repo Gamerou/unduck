@@ -2,50 +2,50 @@
 
 /* Font fallback that closely matches Inter metrics */
 @font-face {
-  font-family: "Inter Fallback";
-  size-adjust: 107%;
-  ascent-override: 90%;
-  src: local("Arial");
+	font-family: "Inter Fallback";
+	size-adjust: 107%;
+	ascent-override: 90%;
+	src: local("Arial");
 }
 
 :root {
-  font-family:
-    Inter,
-    "Inter Fallback",
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    "Open Sans",
-    "Helvetica Neue",
-    sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+	font-family:
+		Inter,
+		"Inter Fallback",
+		system-ui,
+		-apple-system,
+		BlinkMacSystemFont,
+		"Segoe UI",
+		Roboto,
+		Oxygen,
+		Ubuntu,
+		Cantarell,
+		"Open Sans",
+		"Helvetica Neue",
+		sans-serif;
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
 }
 
 html,
 body {
-  height: 100%;
-  width: 100%;
+	height: 100%;
+	width: 100%;
 }
 
 body {
-  line-height: 1.5;
-  font-weight: 400;
-  font-size: 16px;
-  color: #1a1a1a;
+	line-height: 1.5;
+	font-weight: 400;
+	font-size: 16px;
+	color: #1a1a1a;
 }
 
 h1,
@@ -54,446 +54,446 @@ h3,
 h4,
 h5,
 h6 {
-  font-weight: 600;
-  line-height: 1.2;
+	font-weight: 600;
+	line-height: 1.2;
 }
 
 a {
-  color: #444444;
+	color: #444444;
 }
 
 a:hover {
-  color: #888888;
+	color: #888888;
 }
 
 button {
-  font: inherit;
-  border: none;
-  background: none;
-  cursor: pointer;
+	font: inherit;
+	border: none;
+	background: none;
+	cursor: pointer;
 }
 
 input,
 textarea {
-  font: inherit;
+	font: inherit;
 }
 
 /* URL Container - Always horizontal layout */
 .url-container {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 16px;
 }
 
 /* Add this new style */
 .content-container {
-  max-width: 36rem;
-  text-align: center;
-  padding: 0 16px;
+	max-width: 36rem;
+	text-align: center;
+	padding: 0 16px;
 }
 
 /* Update url-input width to be 100% since container will control max width */
 .url-input {
-  padding: 12px 16px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  width: 100%;
-  background: #f5f5f5;
-  font-size: 16px; /* Prevents zoom on iOS */
+	padding: 12px 16px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	width: 100%;
+	background: #f5f5f5;
+	font-size: 16px; /* Prevents zoom on iOS */
 }
 
 .copy-button {
-  padding: 12px;
-  color: #666;
-  border-radius: 4px;
-  transition: all 0.2s;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 44px; /* iOS touch target minimum */
-  min-height: 44px;
-  flex-shrink: 0; /* Prevents shrinking on small screens */
+	padding: 12px;
+	color: #666;
+	border-radius: 4px;
+	transition: all 0.2s;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 44px; /* iOS touch target minimum */
+	min-height: 44px;
+	flex-shrink: 0; /* Prevents shrinking on small screens */
 }
 
 .copy-button:hover {
-  background: #f0f0f0;
+	background: #f0f0f0;
 }
 
 .copy-button:active {
-  background: #e5e5e5;
-  transform: scale(0.95);
+	background: #e5e5e5;
+	transform: scale(0.95);
 }
 
 .copy-button img {
-  width: 20px;
-  height: 20px;
+	width: 20px;
+	height: 20px;
 }
 
 .copy-button.copied {
-  background: #28a745;
+	background: #28a745;
 }
 
 /* Add footer styles */
 .footer {
-  position: relative;
-  margin-top: 32px;
-  text-align: center;
-  font-size: 14px;
-  color: #666;
-  padding: 16px;
+	position: relative;
+	margin-top: 32px;
+	text-align: center;
+	font-size: 14px;
+	color: #666;
+	padding: 16px;
 }
 
 .footer a {
-  color: #666;
-  text-decoration: none;
-  font-weight: 500;
+	color: #666;
+	text-decoration: none;
+	font-weight: 500;
 }
 
 .footer a:hover {
-  color: #333;
+	color: #333;
 }
 
 /* Settings UI Styles */
 .settings-section {
-  margin-top: 32px;
-  text-align: left;
-  width: 100%;
+	margin-top: 32px;
+	text-align: left;
+	width: 100%;
 }
 
 .settings-section h2 {
-  margin-bottom: 24px;
-  text-align: center;
-  color: #333;
+	margin-bottom: 24px;
+	text-align: center;
+	color: #333;
 }
 
 .setting-group {
-  margin-bottom: 24px;
-  padding: 16px;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  background: #fafafa;
+	margin-bottom: 24px;
+	padding: 16px;
+	border: 1px solid #e0e0e0;
+	border-radius: 8px;
+	background: #fafafa;
 }
 
 .setting-group label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: 500;
-  color: #333;
+	display: block;
+	margin-bottom: 8px;
+	font-weight: 500;
+	color: #333;
 }
 
 .setting-input {
-  width: 100%;
-  padding: 12px 16px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  background: white;
-  font-size: 16px; /* Prevents zoom on iOS */
+	width: 100%;
+	padding: 12px 16px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	background: white;
+	font-size: 16px; /* Prevents zoom on iOS */
 }
 
 .setting-input:focus {
-  outline: none;
-  border-color: #007acc;
-  box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.1);
+	outline: none;
+	border-color: #007acc;
+	box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.1);
 }
 
 /* Custom Bangs Styles */
 .custom-bangs-list {
-  margin-bottom: 20px;
+	margin-bottom: 20px;
 }
 
 .no-bangs {
-  color: #666;
-  font-style: italic;
-  text-align: center;
-  padding: 20px;
+	color: #666;
+	font-style: italic;
+	text-align: center;
+	padding: 20px;
 }
 
 .custom-bang-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 16px;
-  margin-bottom: 8px;
-  background: white;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
-  gap: 12px;
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	padding: 16px;
+	margin-bottom: 8px;
+	background: white;
+	border: 1px solid #e0e0e0;
+	border-radius: 6px;
+	gap: 12px;
 }
 
 .bang-info {
-  flex: 1;
-  min-width: 0; /* Allows text to wrap properly */
+	flex: 1;
+	min-width: 0; /* Allows text to wrap properly */
 }
 
 .bang-info strong {
-  color: #007acc;
+	color: #007acc;
 }
 
 .bang-url {
-  font-size: 12px;
-  color: #666;
-  margin-top: 4px;
-  word-break: break-all;
+	font-size: 12px;
+	color: #666;
+	margin-top: 4px;
+	word-break: break-all;
 }
 
 .delete-bang-btn {
-  padding: 8px 16px;
-  background: #dc3545;
-  color: white;
-  border-radius: 4px;
-  font-size: 14px;
-  transition: background 0.2s;
-  white-space: nowrap;
-  min-height: 44px; /* iOS touch target minimum */
+	padding: 8px 16px;
+	background: #dc3545;
+	color: white;
+	border-radius: 4px;
+	font-size: 14px;
+	transition: background 0.2s;
+	white-space: nowrap;
+	min-height: 44px; /* iOS touch target minimum */
 }
 
 .delete-bang-btn:hover {
-  background: #c82333;
+	background: #c82333;
 }
 
 .delete-bang-btn:active {
-  transform: scale(0.95);
+	transform: scale(0.95);
 }
 
 /* Form Styles */
 .add-bang-form {
-  padding: 16px;
-  background: white;
-  border-radius: 6px;
-  border: 1px solid #e0e0e0;
+	padding: 16px;
+	background: white;
+	border-radius: 6px;
+	border: 1px solid #e0e0e0;
 }
 
 .add-bang-form h4 {
-  margin-bottom: 16px;
-  color: #333;
+	margin-bottom: 16px;
+	color: #333;
 }
 
 .form-row {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-bottom: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-bottom: 12px;
 }
 
 .form-input {
-  padding: 12px 16px;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  font-size: 16px; /* Prevents zoom on iOS */
+	padding: 12px 16px;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	font-size: 16px; /* Prevents zoom on iOS */
 }
 
 .form-input:focus {
-  outline: none;
-  border-color: #007acc;
-  box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.1);
+	outline: none;
+	border-color: #007acc;
+	box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.1);
 }
 
 .form-input.full-width {
-  width: 100%;
-  margin-bottom: 16px;
+	width: 100%;
+	margin-bottom: 16px;
 }
 
 .primary-button {
-  padding: 14px 24px;
-  background: #007acc;
-  color: white;
-  border-radius: 4px;
-  font-weight: 500;
-  transition: all 0.2s;
-  width: 100%;
-  min-height: 44px; /* iOS touch target minimum */
-  font-size: 16px;
+	padding: 14px 24px;
+	background: #007acc;
+	color: white;
+	border-radius: 4px;
+	font-weight: 500;
+	transition: all 0.2s;
+	width: 100%;
+	min-height: 44px; /* iOS touch target minimum */
+	font-size: 16px;
 }
 
 .primary-button:hover {
-  background: #005a9e;
+	background: #005a9e;
 }
 
 .primary-button:active {
-  background: #004785;
-  transform: scale(0.98);
+	background: #004785;
+	transform: scale(0.98);
 }
 
 /* Mobile optimizations */
 @media (max-width: 768px) {
-  .content-container {
-    padding: 0 12px;
-  }
-  
-  .setting-group {
-    padding: 12px;
-  }
-  
-  .custom-bang-item {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 12px;
-  }
-  
-  .delete-bang-btn {
-    align-self: flex-end;
-    width: auto;
-  }
-  
-  .form-row {
-    grid-template-columns: 1fr;
-  }
-  
-  h1 {
-    font-size: 1.75rem;
-  }
-  
-  .settings-section h2 {
-    font-size: 1.5rem;
-  }
+	.content-container {
+		padding: 0 12px;
+	}
+
+	.setting-group {
+		padding: 12px;
+	}
+
+	.custom-bang-item {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 12px;
+	}
+
+	.delete-bang-btn {
+		align-self: flex-end;
+		width: auto;
+	}
+
+	.form-row {
+		grid-template-columns: 1fr;
+	}
+
+	h1 {
+		font-size: 1.75rem;
+	}
+
+	.settings-section h2 {
+		font-size: 1.5rem;
+	}
 }
 
 /* Small mobile screens */
 @media (max-width: 480px) {
-  .content-container {
-    padding: 0 8px;
-  }
-  
-  /* URL container stays horizontal even on small screens */
-  .url-container {
-    gap: 6px; /* Slightly smaller gap on very small screens */
-  }
-  
-  .url-input {
-    font-size: 14px; /* Slightly smaller font on very small screens */
-    padding: 10px 12px;
-  }
-  
-  .copy-button {
-    min-width: 40px;
-    min-height: 40px;
-    padding: 10px;
-  }
-  
-  .copy-button img {
-    width: 18px;
-    height: 18px;
-  }
-  
-  .setting-group {
-    padding: 8px;
-  }
-  
-  .add-bang-form {
-    padding: 12px;
-  }
+	.content-container {
+		padding: 0 8px;
+	}
+
+	/* URL container stays horizontal even on small screens */
+	.url-container {
+		gap: 6px; /* Slightly smaller gap on very small screens */
+	}
+
+	.url-input {
+		font-size: 14px; /* Slightly smaller font on very small screens */
+		padding: 10px 12px;
+	}
+
+	.copy-button {
+		min-width: 40px;
+		min-height: 40px;
+		padding: 10px;
+	}
+
+	.copy-button img {
+		width: 18px;
+		height: 18px;
+	}
+
+	.setting-group {
+		padding: 8px;
+	}
+
+	.add-bang-form {
+		padding: 12px;
+	}
 }
 
 /* Landscape mobile */
 @media (max-width: 768px) and (orientation: landscape) {
-  .footer {
-    position: relative;
-    margin-top: 24px;
-  }
+	.footer {
+		position: relative;
+		margin-top: 24px;
+	}
 }
 
 @media (prefers-color-scheme: dark) {
-  body {
-    color: #ddd;
-  }
+	body {
+		color: #ddd;
+	}
 
-  #app {
-    background-color: #131313;
-  }
+	#app {
+		background-color: #131313;
+	}
 
-  a {
-    color: #a9a9a9;
-  }
+	a {
+		color: #a9a9a9;
+	}
 
-  a:hover {
-    color: #888;
-  }
+	a:hover {
+		color: #888;
+	}
 
-  .footer,
-  .footer a {
-    color: #999;
-  }
+	.footer,
+	.footer a {
+		color: #999;
+	}
 
-  .footer a:hover {
-    color: #ccc;
-  }
+	.footer a:hover {
+		color: #ccc;
+	}
 
-  .url-input {
-    border-color: #3d3d3d;
-    background-color: #191919;
-    color: #fff;
-  }
+	.url-input {
+		border-color: #3d3d3d;
+		background-color: #191919;
+		color: #fff;
+	}
 
-  .copy-button img {
-    filter: invert(1);
-  }
+	.copy-button img {
+		filter: invert(1);
+	}
 
-  .copy-button:hover {
-    background: #222;
-  }
+	.copy-button:hover {
+		background: #222;
+	}
 
-  .copy-button:active {
-    background: #333;
-  }
+	.copy-button:active {
+		background: #333;
+	}
 
-  /* Dark mode for settings */
-  .settings-section h2 {
-    color: #ddd;
-  }
+	/* Dark mode for settings */
+	.settings-section h2 {
+		color: #ddd;
+	}
 
-  .setting-group {
-    background: #1a1a1a;
-    border-color: #333;
-  }
+	.setting-group {
+		background: #1a1a1a;
+		border-color: #333;
+	}
 
-  .setting-group label {
-    color: #ddd;
-  }
+	.setting-group label {
+		color: #ddd;
+	}
 
-  .setting-input {
-    background: #2a2a2a;
-    border-color: #444;
-    color: #ddd;
-  }
+	.setting-input {
+		background: #2a2a2a;
+		border-color: #444;
+		color: #ddd;
+	}
 
-  .setting-input:focus {
-    border-color: #007acc;
-  }
+	.setting-input:focus {
+		border-color: #007acc;
+	}
 
-  .custom-bang-item {
-    background: #2a2a2a;
-    border-color: #444;
-  }
+	.custom-bang-item {
+		background: #2a2a2a;
+		border-color: #444;
+	}
 
-  .bang-info strong {
-    color: #4da6ff;
-  }
+	.bang-info strong {
+		color: #4da6ff;
+	}
 
-  .bang-url {
-    color: #999;
-  }
+	.bang-url {
+		color: #999;
+	}
 
-  .add-bang-form {
-    background: #2a2a2a;
-    border-color: #444;
-  }
+	.add-bang-form {
+		background: #2a2a2a;
+		border-color: #444;
+	}
 
-  .add-bang-form h4 {
-    color: #ddd;
-  }
+	.add-bang-form h4 {
+		color: #ddd;
+	}
 
-  .form-input {
-    background: #1a1a1a;
-    border-color: #444;
-    color: #ddd;
-  }
+	.form-input {
+		background: #1a1a1a;
+		border-color: #444;
+		color: #ddd;
+	}
 
-  .form-input:focus {
-    border-color: #007acc;
-  }
+	.form-input:focus {
+		border-color: #007acc;
+	}
 
-  .no-bangs {
-    color: #999;
-  }
+	.no-bangs {
+		color: #999;
+	}
 }

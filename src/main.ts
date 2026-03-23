@@ -3,63 +3,75 @@ import "./global.css";
 
 // Types
 interface CustomBang {
-  t: string; // trigger
-  s: string; // name/description
-  u: string; // url template
-  d: string; // domain
+	t: string; // trigger
+	s: string; // name/description
+	u: string; // url template
+	d: string; // domain
 }
 
-// Custom bangs management
-class CustomBangsManager {
-  private static STORAGE_KEY = "custom-bangs";
-  private static DEFAULT_BANG_KEY = "default-bang";
+const STORAGE_KEY = "custom-bangs";
+const DEFAULT_BANG_KEY = "default-bang";
 
-  static getCustomBangs(): CustomBang[] {
-    const stored = localStorage.getItem(this.STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
-  }
-
-  static saveCustomBangs(customBangs: CustomBang[]): void {
-    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(customBangs));
-  }
-
-  static addCustomBang(bang: CustomBang): void {
-    const customBangs = this.getCustomBangs();
-    const existingIndex = customBangs.findIndex(b => b.t === bang.t);
-    
-    if (existingIndex >= 0) {
-      customBangs[existingIndex] = bang;
-    } else {
-      customBangs.push(bang);
-    }
-    
-    this.saveCustomBangs(customBangs);
-  }
-
-  static removeCustomBang(trigger: string): void {
-    const customBangs = this.getCustomBangs().filter(b => b.t !== trigger);
-    this.saveCustomBangs(customBangs);
-  }
-
-  static getDefaultBang(): string {
-    return localStorage.getItem(this.DEFAULT_BANG_KEY) ?? "g";
-  }
-
-  static setDefaultBang(trigger: string): void {
-    localStorage.setItem(this.DEFAULT_BANG_KEY, trigger);
-  }
-
-  static getAllBangs(): (CustomBang | typeof bangs[0])[] {
-    return [...this.getCustomBangs(), ...bangs];
-  }
+function getRequiredElement<T extends Element>(
+	root: ParentNode,
+	selector: string,
+): T {
+	const element = root.querySelector<T>(selector);
+	if (!element) {
+		throw new Error(`Missing required element: ${selector}`);
+	}
+	return element;
 }
+
+const customBangsManager = {
+	getCustomBangs(): CustomBang[] {
+		const stored = localStorage.getItem(STORAGE_KEY);
+		return stored ? JSON.parse(stored) : [];
+	},
+
+	saveCustomBangs(customBangs: CustomBang[]): void {
+		localStorage.setItem(STORAGE_KEY, JSON.stringify(customBangs));
+	},
+
+	addCustomBang(bang: CustomBang): void {
+		const customBangs = customBangsManager.getCustomBangs();
+		const existingIndex = customBangs.findIndex((b) => b.t === bang.t);
+
+		if (existingIndex >= 0) {
+			customBangs[existingIndex] = bang;
+		} else {
+			customBangs.push(bang);
+		}
+
+		customBangsManager.saveCustomBangs(customBangs);
+	},
+
+	removeCustomBang(trigger: string): void {
+		const customBangs = customBangsManager
+			.getCustomBangs()
+			.filter((b) => b.t !== trigger);
+		customBangsManager.saveCustomBangs(customBangs);
+	},
+
+	getDefaultBang(): string {
+		return localStorage.getItem(DEFAULT_BANG_KEY) ?? "g";
+	},
+
+	setDefaultBang(trigger: string): void {
+		localStorage.setItem(DEFAULT_BANG_KEY, trigger);
+	},
+
+	getAllBangs(): (CustomBang | (typeof bangs)[0])[] {
+		return [...customBangsManager.getCustomBangs(), ...bangs];
+	},
+};
 
 function renderSettingsUI() {
-  const app = document.querySelector<HTMLDivElement>("#app")!;
-  const customBangs = CustomBangsManager.getCustomBangs();
-  const defaultBang = CustomBangsManager.getDefaultBang();
+	const app = getRequiredElement<HTMLDivElement>(document, "#app");
+	const customBangs = customBangsManager.getCustomBangs();
+	const defaultBang = customBangsManager.getDefaultBang();
 
-  app.innerHTML = `
+	app.innerHTML = `
     <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 20px;">
       <div class="content-container">
         <h1>Und*ck</h1>
@@ -87,18 +99,24 @@ function renderSettingsUI() {
               <option value="ddg" ${defaultBang === "ddg" ? "selected" : ""}>DuckDuckGo (ddg)</option>
               <option value="b" ${defaultBang === "b" ? "selected" : ""}>Bing (b)</option>
               <option value="y" ${defaultBang === "y" ? "selected" : ""}>Yahoo (y)</option>
-              ${customBangs.map(bang => 
-                `<option value="${bang.t}" ${defaultBang === bang.t ? "selected" : ""}>${bang.s} (${bang.t})</option>`
-              ).join("")}
+              ${customBangs
+								.map(
+									(bang) =>
+										`<option value="${bang.t}" ${defaultBang === bang.t ? "selected" : ""}>${bang.s} (${bang.t})</option>`,
+								)
+								.join("")}
             </select>
           </div>
 
           <div class="setting-group">
             <h3>Custom Bangs</h3>
             <div class="custom-bangs-list">
-              ${customBangs.length === 0 ? 
-                '<p class="no-bangs">No custom bangs yet. Add one below!</p>' :
-                customBangs.map(bang => `
+              ${
+								customBangs.length === 0
+									? '<p class="no-bangs">No custom bangs yet. Add one below!</p>'
+									: customBangs
+											.map(
+												(bang) => `
                   <div class="custom-bang-item">
                     <div class="bang-info">
                       <strong>!${bang.t}</strong> - ${bang.s}
@@ -106,8 +124,10 @@ function renderSettingsUI() {
                     </div>
                     <button class="delete-bang-btn" data-trigger="${bang.t}">Delete</button>
                   </div>
-                `).join("")
-              }
+                `,
+											)
+											.join("")
+							}
             </div>
             
             <div class="add-bang-form">
@@ -130,136 +150,169 @@ function renderSettingsUI() {
     </div>
   `;
 
-  setupEventListeners();
+	setupEventListeners();
 }
 
 function setupEventListeners() {
-  const app = document.querySelector<HTMLDivElement>("#app")!;
-  
-  // Copy button functionality
-  const copyButton = app.querySelector<HTMLButtonElement>(".copy-button")!;
-  const copyIcon = copyButton.querySelector("img")!;
-  const urlInput = app.querySelector<HTMLInputElement>(".url-input")!;
+	const app = getRequiredElement<HTMLDivElement>(document, "#app");
 
-  copyButton.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(urlInput.value);
-    copyIcon.src = "/clipboard-check.svg";
-    setTimeout(() => {
-      copyIcon.src = "/clipboard.svg";
-    }, 2000);
-  });
+	// Copy button functionality
+	const copyButton = getRequiredElement<HTMLButtonElement>(app, ".copy-button");
+	const copyIcon = getRequiredElement<HTMLImageElement>(copyButton, "img");
+	const urlInput = getRequiredElement<HTMLInputElement>(app, ".url-input");
 
-  // Default bang selection
-  const defaultBangSelect = app.querySelector<HTMLSelectElement>("#default-bang-select")!;
-  defaultBangSelect.addEventListener("change", () => {
-    CustomBangsManager.setDefaultBang(defaultBangSelect.value);
-  });
+	copyButton.addEventListener("click", async () => {
+		await navigator.clipboard.writeText(urlInput.value);
+		copyIcon.src = "/clipboard-check.svg";
+		setTimeout(() => {
+			copyIcon.src = "/clipboard.svg";
+		}, 2000);
+	});
 
-  // Add custom bang
-  const addBangBtn = app.querySelector<HTMLButtonElement>("#add-bang-btn")!;
-  const triggerInput = app.querySelector<HTMLInputElement>("#bang-trigger")!;
-  const nameInput = app.querySelector<HTMLInputElement>("#bang-name")!;
-  const urlInput2 = app.querySelector<HTMLInputElement>("#bang-url")!;
+	// Default bang selection
+	const defaultBangSelect = app.querySelector<HTMLSelectElement>(
+		"#default-bang-select",
+	);
+	if (!defaultBangSelect) {
+		throw new Error("Missing required element: #default-bang-select");
+	}
+	defaultBangSelect.addEventListener("change", () => {
+		customBangsManager.setDefaultBang(defaultBangSelect.value);
+	});
 
-  addBangBtn.addEventListener("click", () => {
-    const trigger = triggerInput.value.trim().toLowerCase();
-    const name = nameInput.value.trim();
-    const url = urlInput2.value.trim();
+	// Add custom bang
+	const addBangBtn = getRequiredElement<HTMLButtonElement>(
+		app,
+		"#add-bang-btn",
+	);
+	const triggerInput = getRequiredElement<HTMLInputElement>(
+		app,
+		"#bang-trigger",
+	);
+	const nameInput = getRequiredElement<HTMLInputElement>(app, "#bang-name");
+	const urlInput2 = getRequiredElement<HTMLInputElement>(app, "#bang-url");
 
-    if (!trigger || !name || !url) {
-      alert("Please fill in all fields");
-      return;
-    }
+	addBangBtn.addEventListener("click", () => {
+		const trigger = triggerInput.value.trim().toLowerCase();
+		const name = nameInput.value.trim();
+		const url = urlInput2.value.trim();
 
-    if (!url.includes("%s")) {
-      alert("URL must contain %s placeholder for search terms");
-      return;
-    }
+		if (!trigger || !name || !url) {
+			alert("Please fill in all fields");
+			return;
+		}
 
-    const domain = new URL(url.replace("%s", "test")).hostname;
+		if (!url.includes("%s")) {
+			alert("URL must contain %s placeholder for search terms");
+			return;
+		}
 
-    CustomBangsManager.addCustomBang({
-      t: trigger,
-      s: name,
-      u: url,
-      d: domain
-    });
+		const domain = new URL(url.replace("%s", "test")).hostname;
 
-    // Refresh the UI
-    renderSettingsUI();
-  });
+		customBangsManager.addCustomBang({
+			t: trigger,
+			s: name,
+			u: url,
+			d: domain,
+		});
 
-  // Delete custom bangs
-  app.querySelectorAll(".delete-bang-btn").forEach(btn => {
-    btn.addEventListener("click", (e) => {
-      const trigger = (e.target as HTMLButtonElement).dataset.trigger!;
-      if (confirm(`Delete custom bang !${trigger}?`)) {
-        CustomBangsManager.removeCustomBang(trigger);
-        renderSettingsUI();
-      }
-    });
-  });
+		// Refresh the UI
+		renderSettingsUI();
+	});
+
+	// Delete custom bangs
+	app.querySelectorAll(".delete-bang-btn").forEach((btn) => {
+		btn.addEventListener("click", (e) => {
+			if (!(e.currentTarget instanceof HTMLButtonElement)) {
+				return;
+			}
+
+			const trigger = e.currentTarget.dataset.trigger;
+			if (!trigger) {
+				return;
+			}
+
+			if (confirm(`Delete custom bang !${trigger}?`)) {
+				customBangsManager.removeCustomBang(trigger);
+				renderSettingsUI();
+			}
+		});
+	});
 }
 
 function getBangRedirectUrl(): string | null {
-  const url = new URL(window.location.href);
-  const query = url.searchParams.get("q")?.trim() ?? "";
-  
-  if (!query) {
-    renderSettingsUI();
-    return null;
-  }
+	const url = new URL(window.location.href);
+	const query = url.searchParams.get("q")?.trim() ?? "";
 
-  const match = query.match(/!(\S+)/i);
-  const bangCandidate = match?.[1]?.toLowerCase();
-  
-  // Check custom bangs first, then default bangs
-  const allBangs = CustomBangsManager.getAllBangs();
-  const selectedBang = bangCandidate 
-    ? allBangs.find((b) => b.t === bangCandidate)
-    : allBangs.find((b) => b.t === CustomBangsManager.getDefaultBang());
+	if (!query) {
+		renderSettingsUI();
+		return null;
+	}
 
-  // If we have a bang candidate but no matching bang found, use default search with full query
-  if (bangCandidate && !selectedBang) {
-    const defaultBang = allBangs.find((b) => b.t === CustomBangsManager.getDefaultBang());
-    if (defaultBang) {
-      // Use the entire query (including the invalid bang) as the search term
-      let searchUrl = defaultBang.u;
-      if (searchUrl.includes("%s")) {
-        searchUrl = searchUrl.replace("%s", encodeURIComponent(query).replace(/%2F/g, "/"));
-      } else if (searchUrl.includes("{{{s}}}")) {
-        searchUrl = searchUrl.replace("{{{s}}}", encodeURIComponent(query).replace(/%2F/g, "/"));
-      }
-      return searchUrl;
-    }
-  }
+	const match = query.match(/!(\S+)/i);
+	const bangCandidate = match?.[1]?.toLowerCase();
 
-  if (!selectedBang) return null;
+	// Check custom bangs first, then default bangs
+	const allBangs = customBangsManager.getAllBangs();
+	const selectedBang = bangCandidate
+		? allBangs.find((b) => b.t === bangCandidate)
+		: allBangs.find((b) => b.t === customBangsManager.getDefaultBang());
 
-  // Remove the first bang from the query
-  const cleanQuery = query.replace(/!\S+\s*/i, "").trim();
+	// If we have a bang candidate but no matching bang found, use default search with full query
+	if (bangCandidate && !selectedBang) {
+		const defaultBang = allBangs.find(
+			(b) => b.t === customBangsManager.getDefaultBang(),
+		);
+		if (defaultBang) {
+			// Use the entire query (including the invalid bang) as the search term
+			let searchUrl = defaultBang.u;
+			if (searchUrl.includes("%s")) {
+				searchUrl = searchUrl.replace(
+					"%s",
+					encodeURIComponent(query).replace(/%2F/g, "/"),
+				);
+			} else if (searchUrl.includes("{{{s}}}")) {
+				searchUrl = searchUrl.replace(
+					"{{{s}}}",
+					encodeURIComponent(query).replace(/%2F/g, "/"),
+				);
+			}
+			return searchUrl;
+		}
+	}
 
-  // If the query is just a bang (e.g., `!gh`), go to the domain
-  if (cleanQuery === "") {
-    return selectedBang ? `https://${selectedBang.d}` : null;
-  }
+	if (!selectedBang) return null;
 
-  // Replace the search placeholder with the actual query
-  // Handle both %s (for custom bangs) and {{{s}}} (for default bangs)
-  let searchUrl = selectedBang.u;
-  if (searchUrl.includes("%s")) {
-    searchUrl = searchUrl.replace("%s", encodeURIComponent(cleanQuery).replace(/%2F/g, "/"));
-  } else if (searchUrl.includes("{{{s}}}")) {
-    searchUrl = searchUrl.replace("{{{s}}}", encodeURIComponent(cleanQuery).replace(/%2F/g, "/"));
-  }
+	// Remove the first bang from the query
+	const cleanQuery = query.replace(/!\S+\s*/i, "").trim();
 
-  return searchUrl;
+	// If the query is just a bang (e.g., `!gh`), go to the domain
+	if (cleanQuery === "") {
+		return selectedBang ? `https://${selectedBang.d}` : null;
+	}
+
+	// Replace the search placeholder with the actual query
+	// Handle both %s (for custom bangs) and {{{s}}} (for default bangs)
+	let searchUrl = selectedBang.u;
+	if (searchUrl.includes("%s")) {
+		searchUrl = searchUrl.replace(
+			"%s",
+			encodeURIComponent(cleanQuery).replace(/%2F/g, "/"),
+		);
+	} else if (searchUrl.includes("{{{s}}}")) {
+		searchUrl = searchUrl.replace(
+			"{{{s}}}",
+			encodeURIComponent(cleanQuery).replace(/%2F/g, "/"),
+		);
+	}
+
+	return searchUrl;
 }
 
 function doRedirect() {
-  const searchUrl = getBangRedirectUrl();
-  if (!searchUrl) return;
-  window.location.replace(searchUrl);
+	const searchUrl = getBangRedirectUrl();
+	if (!searchUrl) return;
+	window.location.replace(searchUrl);
 }
 
 doRedirect();
