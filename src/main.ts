@@ -249,6 +249,14 @@ function getBangRedirectUrl(): string | null {
 		return null;
 	}
 
+	// Check if the query is an IPv6 address (with or without brackets)
+	const ipv6Match = query.match(
+		/^\[?([0-9a-fA-F:]+(?:::[0-9a-fA-F:]*)?)\]?$/,
+	);
+	if (ipv6Match) {
+		return `http://[${ipv6Match[1]}]/`;
+	}
+
 	const match = query.match(/!(\S+)/i);
 	const bangCandidate = match?.[1]?.toLowerCase();
 
