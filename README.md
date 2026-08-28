@@ -31,6 +31,7 @@ bun run build
 - Refactored styles for improved layout and mobile responsiveness.
 - Merged updates from `T3-Content/main` into `main`.
 - Added custom hosting at `https://unduck.schandlserver.de/` with search URL `https://unduck.schandlserver.de?q=%s`.
+- Typing an IPv6 address (e.g. `fd00::e228:6dff:fe01:1e14`) redirects directly to `http://[<address>]/`.
 
 ## How is it that much faster?
 
